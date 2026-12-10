@@ -1,0 +1,16 @@
+# Secrets and local config
+.env
+.env.*
+*firebase*.json
+*-firebase-adminsdk-*.json
+serviceAccountKey.json
+
+# Dependencies and builds
+node_modules/
+vendor/
+dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
