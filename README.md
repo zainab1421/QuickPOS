@@ -7,10 +7,10 @@ A responsive marketing landing page for **QuickPOS**, a fictional point-of-sale 
 | | |
 |---|---|
 | **Group ID** | _[Group ID]_ |
-| **Member 1** | _[Full Name]_ – _[Roll No]_ |
-| **Member 2** | _[Full Name]_ – _[Roll No]_ |
-| **Jira project** | _[Jira URL]_ |
-| **Repository** | _[GitHub URL]_ |
+| **Member 1** | Zainab Shafaat – _[Roll No]_ |
+| **Member 2** | Tayyaba Junaid – _[Roll No]_ |
+| **Jira project** | https://hirz.atlassian.net/jira/software/projects/POS/boards/34 |
+| **Repository** | https://github.com/zainab1421/QuickPOS |
 
 ## Technologies
 
@@ -73,7 +73,7 @@ The tests are in `tests/` and use plain PHP, so there is nothing to install.
 php tests/ContactValidationTest.php
 ```
 
-They cover: empty name, whitespace-only name, invalid email, empty email, empty message, a message that is too short, valid input accepted, input trimming, and all fields missing. The script exits with code `1` if any test fails.
+They cover: empty name, whitespace-only name, name with line breaks, invalid email, empty email, empty message, a message that is too short, valid input accepted, input trimming, and all fields missing. The script exits with code `1` if any test fails.
 
 To run the PHP syntax check locally:
 
