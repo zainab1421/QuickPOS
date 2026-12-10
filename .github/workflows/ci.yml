@@ -27,6 +27,14 @@ jobs:
       - name: Show PHP version
         run: php -v
 
+      - name: PHP syntax check (all .php files)
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" || status=1
+          done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
+          exit $status
+
       - name: Run automated tests (tests/*Test.php)
         run: |
           shopt -s nullglob
