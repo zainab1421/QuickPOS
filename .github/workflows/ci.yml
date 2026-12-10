@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - 'bugfix/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: PHP lint and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Show PHP version
+        run: php -v
+
+      - name: Run automated tests (tests/*Test.php)
+        run: |
+          shopt -s nullglob
+          tests=(tests/*Test.php)
+          if [ ${#tests[@]} -eq 0 ]; then
+            echo "No test files found in tests/ yet."
+            exit 0
+          fi
+          status=0
+          for t in "${tests[@]}"; do
+            echo "== $t"
+            php "$t" || status=1
+          done
+          exit $status
