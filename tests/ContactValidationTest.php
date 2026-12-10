@@ -72,6 +72,10 @@ check('input is trimmed', $r['valid'] === true && $r['data']['name'] === 'Ali Kh
 $r = validate_contact([]);
 check('missing fields give three errors', $r['valid'] === false && count($r['errors']) === 3, json_encode($r['errors']));
 
+// 10. Name containing line breaks is rejected
+$r = validate_contact(array_merge($valid, ['name' => "Ali\r\nBcc: spam@example.com"]));
+check('name with line breaks is rejected', $r['valid'] === false && isset($r['errors']['name']), json_encode($r['errors']));
+
 echo str_repeat('-', 40) . "\n";
 echo "Passed: {$passed}  Failed: {$failed}\n";
 
