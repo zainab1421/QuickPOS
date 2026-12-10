@@ -18,6 +18,7 @@
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <a href="#pricing" class="btn btn-primary btn-sm">Sign Up</a>
         </nav>
     </div>
 </header>
