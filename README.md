@@ -7,8 +7,8 @@ A responsive marketing landing page for **QuickPOS**, a fictional point-of-sale 
 | | |
 |---|---|
 | **Group ID** | _[Group ID]_ |
-| **Member 1** | Zainab Shafaat – _[Roll No]_ |
-| **Member 2** | Tayyaba Junaid – _[Roll No]_ |
+| **Member 1** | Zainab Shafaat – 22F-3346 |
+| **Member 2** | Tayyaba Junaid – 22F-0503 |
 | **Jira project** | https://hirz.atlassian.net/jira/software/projects/POS/boards/34 |
 | **Repository** | https://github.com/zainab1421/QuickPOS |
 
