@@ -35,6 +35,9 @@ function validate_contact(array $input): array
         $errors['name'] = 'Please enter your name.';
     } elseif (mb_strlen($data['name']) > NAME_MAX_LENGTH) {
         $errors['name'] = 'Name must be ' . NAME_MAX_LENGTH . ' characters or fewer.';
+    } elseif (preg_match('/[\r\n\t\x00-\x1F\x7F]/', $data['name']) === 1) {
+        // Block line breaks/control characters (prevents header-injection style input).
+        $errors['name'] = 'Name must be on a single line.';
     }
 
     // Email
